@@ -1,0 +1,16 @@
+<section class="section wrap journey" id="trajetoria" aria-labelledby="journey-title">
+  <header class="section-head">
+    <h2 id="journey-title">Trajetória</h2>
+    <p>Do primeiro site da faculdade a um sistema de logística feito em equipe.</p>
+  </header>
+
+  <ol>
+    @for (stop of stops; track stop.title) {
+      <li>
+        <p class="period">{{ stop.period }}</p>
+        <h3>{{ stop.title }}</h3>
+        <p class="description">{{ stop.description }}</p>
+      </li>
+    }
+  </ol>
+</section>

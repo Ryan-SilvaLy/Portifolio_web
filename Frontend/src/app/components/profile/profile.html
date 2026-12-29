@@ -1,138 +1,123 @@
-<main class="portfolio-shell" id="inicio">
-  <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Ryan Silva, início">
-      <span class="brand-mark">RS</span>
-      <span class="brand-name">Ryan Silva<small>Desenvolvedor Full Stack</small></span>
-    </a>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-    <nav class="main-nav" aria-label="Navegação principal">
-      <a href="#sobre">Sobre</a>
+<header class="top" (focusout)="closeMenuWhenFocusLeaves($event)">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio">Ryan Silva</a>
+    <button
+      #menuButton
+      class="menu-button"
+      type="button"
+      aria-controls="menu"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="menuOpen.set(!menuOpen())"
+    >
+      <app-icon [name]="menuOpen() ? 'x-lg' : 'list'" /> Menu
+    </button>
+    <nav id="menu" aria-label="Principal" [class.open]="menuOpen()" (click)="menuOpen.set(false)">
       <a href="#projetos">Projetos</a>
+      <a href="#trajetoria">Trajetória</a>
       <a href="#tecnologias">Tecnologias</a>
-      <a class="nav-contact" href="mailto:ryan.ly777skrr@gmail.com">Contato <i class="bi bi-arrow-up-right"></i></a>
+      <a href="#sobre">Sobre</a>
+      <a class="nav-contact" href="#contato">Contato</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
-      <p class="eyebrow"><span class="status-dot"></span> Aplicações web · soluções operacionais</p>
-      <h1 id="hero-title">Olá, eu sou <span>Ryan Silva.</span></h1>
-      <p class="hero-role">Desenvolvedor Full Stack</p>
-      <p class="hero-description">
-        Transformo necessidades do dia a dia em sistemas web. Trabalho em soluções para
-        organizar operações, do controle de estoque à gestão de transporte.
-      </p>
-      <div class="hero-actions">
-        <a class="button button-primary" href="#projetos">Conheça meus projetos <i class="bi bi-arrow-down-right"></i></a>
-        <a class="button button-secondary" href="mailto:ryan.ly777skrr@gmail.com">Vamos conversar</a>
-      </div>
-    </div>
-
-    <div class="hero-visual">
-      <div class="visual-glow"></div>
-      <img class="profile-image" src="img/Perfil.jpg" alt="Foto de Ryan Silva" />
-    </div>
-  </section>
-
-  <section class="content-section about-section" id="sobre" aria-labelledby="about-title">
-    <div class="section-heading">
-      <p class="eyebrow">01 / SOBRE MIM</p>
-      <h2 id="about-title">Tecnologia com propósito<br />e impacto no cotidiano.</h2>
-    </div>
-    <div class="about-copy">
-      <p>
-        Sou desenvolvedor Full Stack e estudante de Análise e Desenvolvimento de Sistemas.
-        Gosto de entender como um processo funciona antes de transformá-lo em software.
-      </p>
-      <p>
-        Nos meus projetos, construo aplicações que conectam interface, regras de negócio
-        e dados — sempre buscando tornar tarefas operacionais mais claras e eficientes.
-      </p>
-      <a class="text-link" href="https://www.linkedin.com/in/ryan-silva-ly/" target="_blank" rel="noopener noreferrer">
-        Mais sobre minha trajetória no LinkedIn <i class="bi bi-arrow-up-right"></i>
-      </a>
-    </div>
-  </section>
-
-  <section class="content-section projects-section" id="projetos" aria-labelledby="projects-title">
-    <div class="section-heading section-heading-row">
-      <div>
-        <p class="eyebrow">02 / TRABALHOS SELECIONADOS</p>
-        <h2 id="projects-title">Projetos que resolvem<br />problemas reais.</h2>
-      </div>
-      <a class="text-link github-link" href="https://github.com/Ryan-SilvaLy?tab=repositories" target="_blank" rel="noopener noreferrer">
-        Ver todos no GitHub <i class="bi bi-arrow-up-right"></i>
-      </a>
-    </div>
-
-    <div class="projects-grid">
-      <article class="project-card project-card-featured" *ngFor="let project of projects">
-        <a class="project-image-link" [href]="project.repository" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Abrir repositório ' + project.name">
-          <img *ngIf="project.image" class="project-image" [src]="project.image" [alt]="project.imageAlt" loading="lazy" />
-          <div *ngIf="!project.image" class="project-placeholder" aria-hidden="true">
-            <i [class]="'bi ' + project.icon"></i>
-            <span>STARTBOY</span>
-          </div>
-        </a>
-        <div class="project-content">
-          <p class="project-category">{{ project.category }}</p>
-          <h3>{{ project.name }}</h3>
-          <p class="project-description">{{ project.description }}</p>
-          <ul class="technology-tags" [attr.aria-label]="'Tecnologias: ' + project.technologies.join(', ')">
-            <li *ngFor="let technology of project.technologies">{{ technology }}</li>
-          </ul>
-          <div class="project-links">
-            <a [href]="project.repository" target="_blank" rel="noopener noreferrer">
-              <i class="bi bi-github"></i> Código-fonte
-            </a>
-            <a *ngIf="project.liveUrl" [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">
-              <i class="bi bi-box-arrow-up-right"></i> Acessar projeto
-            </a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="content-section technologies-section" id="tecnologias" aria-labelledby="technologies-title">
-    <div class="section-heading">
-      <p class="eyebrow">03 / FERRAMENTAS</p>
-      <h2 id="technologies-title">Tecnologias que uso<br />para tirar ideias do papel.</h2>
-    </div>
-    <div class="technology-groups">
-      <article class="technology-group" *ngFor="let group of technologyGroups">
-        <span class="group-icon"><i [class]="'bi ' + group.icon"></i></span>
-        <div>
-          <h3>{{ group.name }}</h3>
-          <p>{{ group.technologies.join(' · ') }}</p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="credentials-card" aria-labelledby="credentials-title">
-    <div class="credentials-icon"><i class="bi bi-award"></i></div>
-    <div class="credentials-copy">
-      <p class="eyebrow">FORMAÇÃO CONTÍNUA</p>
-      <h2 id="credentials-title">Certificações e cursos</h2>
-      <p>Confira minhas certificações diretamente no LinkedIn.</p>
-    </div>
-    <a class="button button-secondary" href="https://www.linkedin.com/in/ryan-silva-ly/details/certifications/" target="_blank" rel="noopener noreferrer">
-      Ver certificações <i class="bi bi-arrow-up-right"></i>
-    </a>
-  </section>
-
-  <footer class="site-footer">
+<main id="conteudo" tabindex="-1">
+  <section class="hero wrap" id="inicio">
     <div>
-      <p class="eyebrow">VAMOS CONSTRUIR ALGO?</p>
-      <h2>Uma boa conversa pode<br />ser o começo de um projeto.</h2>
-      <a class="footer-email" href="mailto:ryan.ly777skrr@gmail.com">ryan.ly777skrr@gmail.com <i class="bi bi-arrow-up-right"></i></a>
+      <h1>Sou Ryan Silva e desenvolvo sistemas para <em>estoque, entregas e transporte.</em></h1>
+      <p class="lead">
+        Desenvolvedor Full Stack júnior e estudante de Análise e Desenvolvimento de Sistemas. Gosto
+        de entender como o trabalho é feito antes de transformá-lo em software.
+      </p>
+      <div class="actions">
+        <a class="button" href="#projetos">Ver projetos <app-icon name="arrow-down" /></a>
+        <a class="button quiet" [href]="contact.whatsapp" target="_blank" rel="noopener noreferrer">
+          <app-icon name="whatsapp" /> Chamar no WhatsApp
+        </a>
+      </div>
     </div>
-    <div class="footer-socials" aria-label="Redes sociais">
-      <a href="https://github.com/Ryan-SilvaLy" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="bi bi-github"></i></a>
-      <a href="https://www.linkedin.com/in/ryan-silva-ly/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-      <a href="https://www.instagram.com/r.silvaa_ly/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+
+    <figure class="photo">
+      <img
+        src="img/Perfil.jpg"
+        alt="Ryan Silva sorrindo em frente ao computador"
+        width="400"
+        height="400"
+        fetchpriority="high"
+      />
+      <figcaption><app-icon name="geo-alt" /> Rio de Janeiro</figcaption>
+    </figure>
+
+    <ol class="flow" aria-label="Camadas em que trabalho">
+      <li><strong>Interface</strong>Angular, React e TypeScript</li>
+      <li><strong>API</strong>Django REST e FastAPI</li>
+      <li><strong>Dados</strong>PostgreSQL</li>
+    </ol>
+  </section>
+
+  <app-projects />
+  <app-journey />
+  <app-stack />
+
+  <section class="section wrap about" id="sobre" aria-labelledby="about-title">
+    <div>
+      <h2 id="about-title">Sobre mim</h2>
+      <p>
+        Nasci no Maranhão e moro no Rio de Janeiro. Curso Análise e Desenvolvimento de Sistemas e
+        quero evoluir como desenvolvedor criando sistemas que resolvam problemas do dia a dia.
+      </p>
+      <p>
+        O ALO Controle surgiu de um problema desses: o sistema de gestão (ERP) não atendia à rotina
+        do almoxarifado, e resolver isso virou projeto.
+      </p>
     </div>
-    <p class="copyright">© {{ currentYear }} Ryan Silva. Feito com cuidado e código.</p>
-  </footer>
+    <aside class="certificates" aria-labelledby="certificates-title">
+      <app-icon name="award" />
+      <h3 id="certificates-title">Certificações</h3>
+      <p>Meus cursos e certificados estão no LinkedIn.</p>
+      <a class="link" [href]="contact.certifications" target="_blank" rel="noopener noreferrer">
+        Ver certificações <app-icon name="arrow-up-right" />
+      </a>
+    </aside>
+  </section>
+
+  <section class="contact" id="contato" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Vamos conversar</h2>
+      <p class="lead">
+        Tem uma vaga em aberto ou quer transformar um processo em sistema? Escreva para mim.
+      </p>
+      <a class="email" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      <div class="actions">
+        <button class="button" type="button" (click)="copyEmail()">
+          <app-icon name="copy" /> Copiar e-mail
+        </button>
+        <a class="button quiet" [href]="contact.whatsapp" target="_blank" rel="noopener noreferrer">
+          <app-icon name="whatsapp" /> WhatsApp
+        </a>
+      </div>
+      <p class="copy-status" role="status">{{ copyStatus() }}</p>
+      <ul class="social">
+        <li>
+          <a [href]="contact.linkedin" target="_blank" rel="noopener noreferrer">
+            <app-icon name="linkedin" /> LinkedIn
+          </a>
+        </li>
+        <li>
+          <a [href]="contact.github" target="_blank" rel="noopener noreferrer">
+            <app-icon name="github" /> GitHub
+          </a>
+        </li>
+        <li>
+          <a [href]="contact.instagram" target="_blank" rel="noopener noreferrer">
+            <app-icon name="instagram" /> Instagram
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
 </main>
+
+<footer class="wrap">© {{ currentYear }} Ryan Silva</footer>

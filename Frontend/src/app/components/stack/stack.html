@@ -1,0 +1,39 @@
+<section class="section wrap" id="tecnologias" aria-labelledby="stack-title">
+  <header class="section-head">
+    <h2 id="stack-title">Tecnologias</h2>
+    <p>O que uso e em quais projetos.</p>
+  </header>
+
+  <div class="groups">
+    @for (group of groups; track group.name) {
+      <div>
+        <h3>{{ group.name }}</h3>
+        <ul>
+          @for (technology of group.technologies; track technology.name) {
+            <li>
+              <span class="logo">
+                @if (technology.logo) {
+                  <img
+                    [src]="'tech/' + technology.logo + '.svg'"
+                    alt=""
+                    width="24"
+                    height="24"
+                    loading="lazy"
+                  />
+                } @else {
+                  <app-icon name="stars" />
+                }
+              </span>
+              <span>
+                <strong>{{ technology.name }}</strong>
+                <small>{{ technology.usedIn }}</small>
+              </span>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+
+  <p class="others">Também já estudei ou usei {{ others }}.</p>
+</section>

@@ -26,7 +26,8 @@
             "assets": [
               {
                 "glob": "**/*",
-                "input": "public"
+                "input": "public",
+                "ignore": ["img/alo_controle/**", "img/startboy/**"]
               }
             ],
             "styles": ["src/styles.scss"],

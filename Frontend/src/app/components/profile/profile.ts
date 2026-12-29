@@ -1,83 +1,45 @@
-import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ElementRef, signal, viewChild } from '@angular/core';
 
-interface Project {
-  name: string;
-  category: string;
-  description: string;
-  technologies: string[];
-  repository: string;
-  liveUrl?: string;
-  image?: string;
-  imageAlt?: string;
-  icon: string;
-}
-
-interface TechnologyGroup {
-  name: string;
-  technologies: string[];
-  icon: string;
-}
+import { contact } from '../../data/portfolio';
+import { Icon } from '../icon/icon';
+import { Journey } from '../journey/journey';
+import { Projects } from '../projects/projects';
+import { Stack } from '../stack/stack';
 
 @Component({
   selector: 'app-profile',
-  imports: [CommonModule],
+  imports: [Icon, Journey, Projects, Stack],
   templateUrl: './profile.html',
   styleUrl: './profile.scss',
+  host: { '(keydown.escape)': 'closeMenuWithEscape()' },
 })
 export class Profile {
-  readonly currentYear = new Date().getFullYear();
+  protected readonly contact = contact;
+  protected readonly currentYear = new Date().getFullYear();
+  protected readonly menuOpen = signal(false);
+  protected readonly copyStatus = signal('');
+  private readonly menuButton = viewChild.required<ElementRef<HTMLButtonElement>>('menuButton');
 
-  readonly projects: Project[] = [
-    {
-      name: 'ALO Controle',
-      category: 'Gestão de estoque',
-      description:
-        'Sistema de almoxarifado com controle de estoque, movimentações, pedidos, compras e relatórios operacionais e financeiros.',
-      technologies: ['Angular', 'TypeScript', 'Django REST'],
-      repository: 'https://github.com/Ryan-SilvaLy/alo_controle',
-      liveUrl: 'https://alo-controle.vercel.app',
-      image: '/img/alo_controle/dashboard.png',
-      imageAlt: 'Dashboard do sistema ALO Controle',
-      icon: 'bi-box-seam',
-    },
-    {
-      name: 'Startboy Transporte',
-      category: 'Solução para transporte',
-      description:
-        'Projeto web do Startboy voltado ao segmento de transporte, com código organizado em TypeScript, PHP e Blade.',
-      technologies: ['TypeScript', 'PHP', 'Blade'],
-      repository: 'https://github.com/Ryan-SilvaLy/StartboyTransporte_LC',
-      image: '/img/startboy/painel.png',
-      imageAlt: 'Painel do sistema Startboy',
-      icon: 'bi-truck',
-    },
-    {
-      name: 'Startboy Express',
-      category: 'Aplicação web',
-      description:
-        'Repositório público do Startboy Express, desenvolvido com TypeScript, PHP e Blade.',
-      technologies: ['TypeScript', 'PHP', 'Blade'],
-      repository: 'https://github.com/Ryan-SilvaLy/startboyexpress_LC',
-      icon: 'bi-send',
-    },
-  ];
+  protected closeMenuWithEscape(): void {
+    if (!this.menuOpen()) return;
+    this.menuOpen.set(false);
+    this.menuButton().nativeElement.focus();
+  }
 
-  readonly technologyGroups: TechnologyGroup[] = [
-    {
-      name: 'Frontend',
-      technologies: ['Angular', 'TypeScript', 'HTML', 'SCSS'],
-      icon: 'bi-window',
-    },
-    {
-      name: 'Backend',
-      technologies: ['Python', 'Django REST', 'PHP', 'Blade'],
-      icon: 'bi-hdd-network',
-    },
-    {
-      name: 'Ferramentas',
-      technologies: ['Git', 'GitHub', 'Docker'],
-      icon: 'bi-tools',
-    },
-  ];
+  protected closeMenuWhenFocusLeaves(event: FocusEvent): void {
+    const next = event.relatedTarget as Node | null;
+    if (next && !(event.currentTarget as Node).contains(next)) this.menuOpen.set(false);
+  }
+
+  protected async copyEmail(): Promise<void> {
+    this.copyStatus.set('');
+    let message = 'E-mail copiado.';
+    try {
+      await navigator.clipboard.writeText(contact.email);
+    } catch {
+      message = 'Não deu para copiar. Selecione o e-mail acima.';
+    }
+    // A pausa deixa o texto vazio ser renderizado, para o leitor de tela anunciar de novo.
+    setTimeout(() => this.copyStatus.set(message), 100);
+  }
 }
