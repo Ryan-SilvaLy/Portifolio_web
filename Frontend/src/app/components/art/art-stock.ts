@@ -57,6 +57,5 @@ export class ArtStock {
     { name: 'Luva de proteção M', stock: 12, min: 40, level: 18, order: 68 },
     { name: 'Óculos de proteção', stock: 85, min: 30, level: 82, order: 0 },
     { name: 'Fita adesiva 48 mm', stock: 9, min: 20, level: 26, order: 31 },
-    { name: 'Parafuso M6', stock: 640, min: 200, level: 94, order: 0 },
   ];
 }

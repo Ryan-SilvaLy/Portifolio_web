@@ -1,8 +1,6 @@
 :root {
   --ink: #0b1120;
-  --surface: #121a2e;
   --surface-2: #1c2844;
-  --surface-3: #17223e;
   --line: #2b3859;
   --trail: #465a89;
   --text: #edf2fd;
@@ -11,10 +9,9 @@
   --accent-ink: #0a1733;
   --signal: #ffc069;
   --ok: #7fd6b0;
-  --back: #ffa99f;
   --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
   --body: 'Figtree', 'Segoe UI', system-ui, sans-serif;
-  --section: clamp(76px, 10vw, 128px);
+  --section: clamp(72px, 9vw, 112px);
 }
 
 *,
@@ -40,11 +37,8 @@ body {
 h1,
 h2,
 h3,
-h4,
 p,
-ul,
-ol,
-figure {
+ul {
   margin: 0;
 }
 
@@ -59,7 +53,7 @@ h3 {
 }
 
 h2 {
-  font-size: clamp(2rem, 4.4vw, 3rem);
+  font-size: clamp(1.8rem, 3.6vw, 2.4rem);
 }
 
 a {
@@ -74,24 +68,13 @@ a {
 
 .wrap {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1080px;
   margin-inline: auto;
   padding-inline: clamp(20px, 5vw, 40px);
 }
 
 .section {
   padding-top: var(--section);
-}
-
-.section-head {
-  margin-bottom: clamp(28px, 4vw, 48px);
-
-  p {
-    max-width: 62ch;
-    margin-top: 12px;
-    color: var(--muted);
-    font-size: 1.1rem;
-  }
 }
 
 .actions {
@@ -104,7 +87,6 @@ a {
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   min-height: 48px;
   padding: 10px 20px;
   border: 1px solid var(--accent);
@@ -112,9 +94,7 @@ a {
   background: var(--accent);
   color: var(--accent-ink);
   font: 600 1rem/1.3 var(--body);
-  text-align: left;
   text-decoration: none;
-  cursor: pointer;
 
   &:hover {
     background: #abc8ff;
@@ -128,30 +108,6 @@ a {
     &:hover {
       border-color: var(--accent);
     }
-  }
-}
-
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font-weight: 600;
-  text-underline-offset: 0.25em;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0;
-  list-style: none;
-
-  li {
-    padding: 4px 11px;
-    border-radius: 8px;
-    background: var(--surface-2);
-    font-size: 0.94rem;
   }
 }
 
@@ -200,16 +156,8 @@ a {
     font-weight: 600;
     white-space: nowrap;
 
-    &.ok {
-      color: var(--ok);
-    }
-
     &.now {
       color: var(--signal);
-    }
-
-    &.back {
-      color: var(--back);
     }
   }
 }

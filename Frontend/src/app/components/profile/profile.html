@@ -1,24 +1,12 @@
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<header class="top" (focusout)="closeMenuWhenFocusLeaves($event)">
+<header class="top">
   <div class="wrap bar">
     <a class="brand" href="#inicio">Ryan Silva</a>
-    <button
-      #menuButton
-      class="menu-button"
-      type="button"
-      aria-controls="menu"
-      [attr.aria-expanded]="menuOpen()"
-      (click)="menuOpen.set(!menuOpen())"
-    >
-      <app-icon [name]="menuOpen() ? 'x-lg' : 'list'" /> Menu
-    </button>
-    <nav id="menu" aria-label="Principal" [class.open]="menuOpen()" (click)="menuOpen.set(false)">
+    <nav aria-label="Principal">
       <a href="#projetos">Projetos</a>
-      <a href="#trajetoria">Trajetória</a>
-      <a href="#tecnologias">Tecnologias</a>
       <a href="#sobre">Sobre</a>
-      <a class="nav-contact" href="#contato">Contato</a>
+      <a href="#contato">Contato</a>
     </nav>
   </div>
 </header>
@@ -26,97 +14,80 @@
 <main id="conteudo" tabindex="-1">
   <section class="hero wrap" id="inicio">
     <div>
-      <h1>Sou Ryan Silva e desenvolvo sistemas para <em>estoque, entregas e transporte.</em></h1>
-      <p class="lead">
-        Desenvolvedor Full Stack júnior e estudante de Análise e Desenvolvimento de Sistemas. Gosto
-        de entender como o trabalho é feito antes de transformá-lo em software.
-      </p>
+      <h1>Ryan Silva, <em>desenvolvedor Full Stack</em></h1>
+      <p class="lead">Crio sistemas web para estoque, entregas e transporte.</p>
       <div class="actions">
-        <a class="button" href="#projetos">Ver projetos <app-icon name="arrow-down" /></a>
-        <a class="button quiet" [href]="contact.whatsapp" target="_blank" rel="noopener noreferrer">
-          <app-icon name="whatsapp" /> Chamar no WhatsApp
-        </a>
+        <a class="button" href="#projetos">Ver projetos</a>
+        <a class="button quiet" href="#contato">Entrar em contato</a>
       </div>
     </div>
-
-    <figure class="photo">
-      <img
-        src="img/Perfil.jpg"
-        alt="Ryan Silva sorrindo em frente ao computador"
-        width="400"
-        height="400"
-        fetchpriority="high"
-      />
-      <figcaption><app-icon name="geo-alt" /> Rio de Janeiro</figcaption>
-    </figure>
-
-    <ol class="flow" aria-label="Camadas em que trabalho">
-      <li><strong>Interface</strong>Angular, React e TypeScript</li>
-      <li><strong>API</strong>Django REST e FastAPI</li>
-      <li><strong>Dados</strong>PostgreSQL</li>
-    </ol>
+    <img
+      class="photo"
+      src="img/Perfil.jpg"
+      alt="Ryan Silva sorrindo em frente ao computador"
+      width="400"
+      height="400"
+      fetchpriority="high"
+    />
   </section>
 
   <app-projects />
-  <app-journey />
-  <app-stack />
 
-  <section class="section wrap about" id="sobre" aria-labelledby="about-title">
-    <div>
-      <h2 id="about-title">Sobre mim</h2>
-      <p>
-        Nasci no Maranhão e moro no Rio de Janeiro. Curso Análise e Desenvolvimento de Sistemas e
-        quero evoluir como desenvolvedor criando sistemas que resolvam problemas do dia a dia.
-      </p>
-      <p>
-        O ALO Controle surgiu de um problema desses: o sistema de gestão (ERP) não atendia à rotina
-        do almoxarifado, e resolver isso virou projeto.
-      </p>
-    </div>
-    <aside class="certificates" aria-labelledby="certificates-title">
-      <app-icon name="award" />
-      <h3 id="certificates-title">Certificações</h3>
-      <p>Meus cursos e certificados estão no LinkedIn.</p>
-      <a class="link" [href]="contact.certifications" target="_blank" rel="noopener noreferrer">
-        Ver certificações <app-icon name="arrow-up-right" />
-      </a>
-    </aside>
+  <section class="section wrap" id="sobre" aria-labelledby="about-title">
+    <h2 id="about-title">Sobre</h2>
+    <p class="lead">
+      Nasci no Maranhão e moro no Rio de Janeiro, onde curso Análise e Desenvolvimento de Sistemas.
+      Sou desenvolvedor júnior e procuro entender cada processo antes de transformá-lo em software.
+    </p>
+    <a
+      class="certifications"
+      [href]="contact.certifications"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Certificações no LinkedIn <app-icon name="arrow-up-right" />
+    </a>
+    <ul class="technologies" aria-label="Tecnologias">
+      @for (technology of technologies; track technology.name) {
+        <li>
+          <span>
+            @if (technology.logo) {
+              <img [src]="'tech/' + technology.logo + '.svg'" alt="" width="20" height="20" />
+            } @else {
+              <app-icon name="stars" />
+            }
+          </span>
+          {{ technology.name }}
+        </li>
+      }
+    </ul>
   </section>
 
-  <section class="contact" id="contato" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h2 id="contact-title">Vamos conversar</h2>
-      <p class="lead">
-        Tem uma vaga em aberto ou quer transformar um processo em sistema? Escreva para mim.
-      </p>
-      <a class="email" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
-      <div class="actions">
-        <button class="button" type="button" (click)="copyEmail()">
-          <app-icon name="copy" /> Copiar e-mail
-        </button>
-        <a class="button quiet" [href]="contact.whatsapp" target="_blank" rel="noopener noreferrer">
+  <section class="section wrap" id="contato" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contato</h2>
+    <a class="email" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+    <ul class="social">
+      <li>
+        <a [href]="contact.whatsapp" target="_blank" rel="noopener noreferrer">
           <app-icon name="whatsapp" /> WhatsApp
         </a>
-      </div>
-      <p class="copy-status" role="status">{{ copyStatus() }}</p>
-      <ul class="social">
-        <li>
-          <a [href]="contact.linkedin" target="_blank" rel="noopener noreferrer">
-            <app-icon name="linkedin" /> LinkedIn
-          </a>
-        </li>
-        <li>
-          <a [href]="contact.github" target="_blank" rel="noopener noreferrer">
-            <app-icon name="github" /> GitHub
-          </a>
-        </li>
-        <li>
-          <a [href]="contact.instagram" target="_blank" rel="noopener noreferrer">
-            <app-icon name="instagram" /> Instagram
-          </a>
-        </li>
-      </ul>
-    </div>
+      </li>
+      <li>
+        <a [href]="contact.linkedin" target="_blank" rel="noopener noreferrer">
+          <app-icon name="linkedin" /> LinkedIn
+        </a>
+      </li>
+      <li>
+        <a [href]="contact.github" target="_blank" rel="noopener noreferrer">
+          <app-icon name="github" /> GitHub
+        </a>
+      </li>
+      <li>
+        <a [href]="contact.instagram" target="_blank" rel="noopener noreferrer">
+          <app-icon name="instagram" /> Instagram
+        </a>
+      </li>
+    </ul>
   </section>
 </main>
 
