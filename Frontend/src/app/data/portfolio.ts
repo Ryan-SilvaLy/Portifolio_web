@@ -7,8 +7,14 @@ export interface Project {
   liveUrl?: string;
 }
 
+export interface Print {
+  /** Arquivo em public/img/projetos, em 1600x757. */
+  src: string;
+  caption: string;
+}
+
 export interface MainProject extends Project {
-  art: 'route' | 'stock';
+  prints: Print[];
 }
 
 export interface Technology {
@@ -28,28 +34,43 @@ export const contact = {
 
 export const mainProjects: MainProject[] = [
   {
-    name: 'Roteirização de entregas',
-    summary: 'Acompanha cada ordem de serviço, da importação à confirmação da entrega.',
+    name: 'ALOrganiza',
+    summary: 'Monta rotas de entrega e acompanha cada ordem de serviço até a confirmação.',
     role: 'Em equipe. Desenvolvi a importação de ordens, a montagem de rotas e a API do futuro aplicativo do motorista.',
     technologies: 'React, FastAPI e PostgreSQL',
-    art: 'route',
+    prints: [
+      { src: 'img/projetos/alorganiza/rotas.webp', caption: 'Montagem de rotas' },
+      { src: 'img/projetos/alorganiza/servicos.webp', caption: 'Serviços' },
+      { src: 'img/projetos/alorganiza/telemetria.webp', caption: 'Telemetria' },
+      { src: 'img/projetos/alorganiza/motoristas.webp', caption: 'Cadastro de motoristas' },
+    ],
   },
   {
     name: 'ALO Controle',
     summary: 'Organiza o estoque de um almoxarifado, das compras à entrega de materiais.',
     role: 'Iniciado em dupla. Desenvolvi a sugestão de reposição, o controle por lote e a saída por código de barras.',
     technologies: 'Angular, Django REST e PostgreSQL',
-    art: 'stock',
+    prints: [
+      { src: 'img/projetos/alo-controle/estoque.webp', caption: 'Estoque' },
+      { src: 'img/projetos/alo-controle/movimentacoes.webp', caption: 'Movimentações' },
+      { src: 'img/projetos/alo-controle/indicadores.webp', caption: 'Painel de indicadores' },
+      { src: 'img/projetos/alo-controle/pedidos.webp', caption: 'Pedidos de compra' },
+    ],
+  },
+  {
+    name: 'Gestão de entregas e recibos',
+    summary: 'Reúne clientes, rotas, contas a pagar e recibos em PDF.',
+    role: 'Em dupla. Desenvolvi a exclusão de serviços em lote.',
+    technologies: 'Angular e Laravel',
+    prints: [
+      { src: 'img/projetos/entregas-recibos/clientes.webp', caption: 'Clientes' },
+      { src: 'img/projetos/entregas-recibos/recibo.webp', caption: 'Geração de recibo' },
+      { src: 'img/projetos/entregas-recibos/perfil.webp', caption: 'Perfil do usuário' },
+    ],
   },
 ];
 
 export const otherProjects: Project[] = [
-  {
-    name: 'Gestão de entregas e recibos',
-    summary: 'Clientes, rotas, contas a pagar e recibos em PDF.',
-    role: 'Em dupla. Desenvolvi a exclusão de serviços em lote.',
-    technologies: 'Angular e Laravel',
-  },
   {
     name: 'Painéis de almoxarifado',
     summary: 'Consumo e gasto por setor, lidos direto da planilha.',

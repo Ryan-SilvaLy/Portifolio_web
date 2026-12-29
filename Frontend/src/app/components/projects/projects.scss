@@ -1,19 +1,23 @@
 .main {
   display: grid;
-  gap: 56px 40px;
+  gap: 64px;
   margin-top: 36px;
 
   article {
     display: grid;
-    align-content: start;
-    gap: 10px;
+    gap: 20px 40px;
     min-width: 0;
   }
 
   h3 {
-    margin-top: 14px;
     font-size: 1.6rem;
   }
+}
+
+.text {
+  display: grid;
+  align-content: start;
+  gap: 10px;
 }
 
 .role {
@@ -25,7 +29,7 @@
 }
 
 .note {
-  margin-top: 24px;
+  margin-top: 32px;
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -56,13 +60,8 @@
 }
 
 @media (min-width: 800px) {
-  .main {
-    grid-template-columns: 1fr 1fr;
-
-    article {
-      grid-row: span 5;
-      grid-template-rows: subgrid;
-    }
+  .main article {
+    grid-template-columns: 2fr 1fr;
   }
 
   .others article {

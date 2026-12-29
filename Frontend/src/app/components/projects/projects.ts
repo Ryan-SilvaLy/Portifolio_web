@@ -1,13 +1,12 @@
 import { Component } from '@angular/core';
 
 import { mainProjects, otherProjects } from '../../data/portfolio';
-import { ArtRoute } from '../art/art-route';
-import { ArtStock } from '../art/art-stock';
+import { Carousel } from '../carousel/carousel';
 import { Icon } from '../icon/icon';
 
 @Component({
   selector: 'app-projects',
-  imports: [ArtRoute, ArtStock, Icon],
+  imports: [Carousel, Icon],
   templateUrl: './projects.html',
   styleUrl: './projects.scss',
 })

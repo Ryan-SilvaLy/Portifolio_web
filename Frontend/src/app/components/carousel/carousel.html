@@ -1,0 +1,26 @@
+<div class="track" #track (scroll)="onScroll()">
+  @for (print of prints(); track print.src) {
+    <a
+      [href]="print.src"
+      target="_blank"
+      rel="noopener noreferrer"
+      [attr.aria-label]="'Ampliar: ' + print.caption"
+      (focus)="show($index)"
+    >
+      <img [src]="print.src" alt="" width="1600" height="757" loading="lazy" />
+    </a>
+  }
+</div>
+<div class="bar">
+  <p aria-live="polite">
+    {{ current().caption }} <span>{{ index() + 1 }} de {{ prints().length }}</span>
+  </p>
+  @if (prints().length > 1) {
+    <button type="button" aria-label="Tela anterior" (click)="move(-1)">
+      <app-icon name="arrow-left" />
+    </button>
+    <button type="button" aria-label="Próxima tela" (click)="move(1)">
+      <app-icon name="arrow-right" />
+    </button>
+  }
+</div>

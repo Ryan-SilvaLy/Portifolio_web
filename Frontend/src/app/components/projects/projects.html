@@ -4,19 +4,17 @@
   <div class="main">
     @for (project of mainProjects; track project.name) {
       <article>
-        @if (project.art === 'route') {
-          <app-art-route />
-        } @else {
-          <app-art-stock />
-        }
-        <h3>{{ project.name }}</h3>
-        <p>{{ project.summary }}</p>
-        <p class="role">{{ project.role }}</p>
-        <p class="technologies">{{ project.technologies }}</p>
+        <app-carousel [prints]="project.prints" [label]="project.name" />
+        <div class="text">
+          <h3>{{ project.name }}</h3>
+          <p>{{ project.summary }}</p>
+          <p class="role">{{ project.role }}</p>
+          <p class="technologies">{{ project.technologies }}</p>
+        </div>
       </article>
     }
   </div>
-  <p class="note">Telas ilustrativas, com dados fictícios.</p>
+  <p class="note">Dados de clientes e de pessoas foram ocultados nas imagens.</p>
 
   <div class="others">
     @for (project of otherProjects; track project.name) {

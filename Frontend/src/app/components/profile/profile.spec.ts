@@ -26,12 +26,15 @@ describe('Profile', () => {
     });
   });
 
-  it('should illustrate each main project with its own art', () => {
-    const arts = Array.from(page.querySelectorAll('.main article')).map((article) =>
-      article.querySelector('.art')!.tagName.toLowerCase(),
-    );
+  it('should show the prints of each main project', () => {
+    const articles = Array.from(page.querySelectorAll('.main article'));
 
-    expect(arts).toEqual(mainProjects.map((project) => `app-art-${project.art}`));
+    mainProjects.forEach(({ prints }, index) => {
+      const images = Array.from(articles[index].querySelectorAll('app-carousel img'));
+
+      expect(images.length).toBeGreaterThan(0);
+      expect(images.map((image) => image.getAttribute('src'))).toEqual(prints.map((p) => p.src));
+    });
   });
 
   it('should list every technology', () => {
