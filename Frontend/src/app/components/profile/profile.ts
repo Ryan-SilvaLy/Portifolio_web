@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 
-import { contact, technologies } from '../../data/portfolio';
+import { awsCourses, contact, technologies } from '../../data/portfolio';
 import { Icon } from '../icon/icon';
 import { Projects } from '../projects/projects';
 
@@ -13,5 +13,6 @@ import { Projects } from '../projects/projects';
 export class Profile {
   protected readonly contact = contact;
   protected readonly technologies = technologies;
+  protected readonly awsCourses = awsCourses;
   protected readonly currentYear = new Date().getFullYear();
 }

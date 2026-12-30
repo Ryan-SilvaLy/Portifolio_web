@@ -1,6 +1,12 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { contact, mainProjects, otherProjects, technologies } from '../../data/portfolio';
+import {
+  awsCourses,
+  contact,
+  mainProjects,
+  otherProjects,
+  technologies,
+} from '../../data/portfolio';
 import { Profile } from './profile';
 
 describe('Profile', () => {
@@ -43,6 +49,14 @@ describe('Profile', () => {
     );
 
     expect(names).toEqual(technologies.map((technology) => technology.name));
+  });
+
+  it('should link each AWS Academy course to its public badge', () => {
+    const links = Array.from(page.querySelectorAll('.courses a'));
+
+    expect(links.map((link) => link.textContent?.trim())).toEqual(awsCourses.map((c) => c.name));
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(awsCourses.map((c) => c.url));
+    expect(links.every((link) => link.getAttribute('rel')?.includes('noopener'))).toBe(true);
   });
 
   it('should point every menu link to an existing section', () => {

@@ -23,6 +23,12 @@ export interface Technology {
   logo?: string;
 }
 
+export interface Course {
+  name: string;
+  /** Página pública do badge no Credly. */
+  url: string;
+}
+
 export const contact = {
   email: 'ryan.ly777skrr@gmail.com',
   whatsapp: 'https://wa.me/5521970791997',
@@ -83,6 +89,30 @@ export const otherProjects: Project[] = [
     role: 'Projeto próprio.',
     technologies: 'JavaScript e Leaflet',
     liveUrl: 'https://transporte-view.vercel.app',
+  },
+];
+
+/** Badges de conclusão de curso. Não são a certificação oficial da AWS. */
+export const awsCourses: Course[] = [
+  {
+    name: 'Cloud Foundations',
+    url: 'https://www.credly.com/badges/98880d17-ce9f-4268-a856-5bf08e6ffffb',
+  },
+  {
+    name: 'Cloud Architecting',
+    url: 'https://www.credly.com/badges/b91d704b-ec79-4119-b2f1-1125b698c6b8',
+  },
+  {
+    name: 'Cloud Developing',
+    url: 'https://www.credly.com/badges/0df60273-ed77-4e99-9c6d-5523e11920ad',
+  },
+  {
+    name: 'Cloud Security Foundations',
+    url: 'https://www.credly.com/badges/bb53600e-ff1f-4778-801c-e7d065df9649',
+  },
+  {
+    name: 'Generative AI Foundations',
+    url: 'https://www.credly.com/badges/fed9d636-7680-4d2a-8807-c00d1b468581',
   },
 ];
 

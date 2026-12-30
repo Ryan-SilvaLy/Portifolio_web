@@ -136,6 +136,11 @@ h1 {
   }
 }
 
+h3 {
+  margin-top: 44px;
+  font-size: 1.2rem;
+}
+
 .email {
   display: inline-block;
   margin-top: 20px;
@@ -147,11 +152,12 @@ h1 {
   text-underline-offset: 0.2em;
 }
 
+.courses,
 .social {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 28px;
-  margin-top: 20px;
+  margin-top: 12px;
   padding: 0;
   list-style: none;
 

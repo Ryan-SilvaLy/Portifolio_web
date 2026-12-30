@@ -39,14 +39,6 @@
       Nasci no Maranhão e moro no Rio de Janeiro, onde curso Análise e Desenvolvimento de Sistemas.
       Sou desenvolvedor júnior e procuro entender cada processo antes de transformá-lo em software.
     </p>
-    <a
-      class="certifications"
-      [href]="contact.certifications"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Certificações no LinkedIn <app-icon name="arrow-up-right" />
-    </a>
     <ul class="technologies" aria-label="Tecnologias">
       @for (technology of technologies; track technology.name) {
         <li>
@@ -61,6 +53,24 @@
         </li>
       }
     </ul>
+    <h3 id="courses-title">Cursos da AWS Academy</h3>
+    <ul class="courses" aria-labelledby="courses-title">
+      @for (course of awsCourses; track course.url) {
+        <li>
+          <a [href]="course.url" target="_blank" rel="noopener noreferrer">
+            {{ course.name }} <app-icon name="arrow-up-right" />
+          </a>
+        </li>
+      }
+    </ul>
+    <a
+      class="certifications"
+      [href]="contact.certifications"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Certificações no LinkedIn <app-icon name="arrow-up-right" />
+    </a>
   </section>
 
   <section class="section wrap" id="contato" aria-labelledby="contact-title">
