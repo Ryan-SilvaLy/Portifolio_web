@@ -31,7 +31,7 @@
 
 .brand {
   color: var(--text);
-  font: 700 1.2rem var(--display);
+  font: 600 1.2rem var(--body);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -68,7 +68,7 @@ main:focus {
 
 .hero {
   display: grid;
-  grid-template-columns: clamp(88px, 27vw, 176px) minmax(0, 1fr);
+  grid-template-columns: clamp(80px, 24vw, 136px) minmax(0, 1fr);
   align-items: center;
   gap: 24px clamp(16px, 5vw, 32px);
   padding-top: 36px;
@@ -98,13 +98,15 @@ main:focus {
 }
 
 h1 {
-  font-size: clamp(1.5rem, 7.5vw, 2.8rem);
-  line-height: 1.06;
+  font-size: clamp(1.7rem, 7.5vw, 2.4rem);
 
-  em {
+  span {
     display: block;
-    color: var(--accent);
-    font-style: normal;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: clamp(1.05rem, 4.4vw, 1.3rem);
+    font-weight: 400;
+    letter-spacing: 0;
   }
 }
 
@@ -119,7 +121,8 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 20px;
+  border-radius: 8px;
+  filter: grayscale(1);
 }
 
 .certifications {
@@ -191,7 +194,7 @@ h3 {
   margin-top: 10px;
   padding-block: 6px;
   color: var(--text);
-  font: 700 clamp(1.15rem, 2.4vw, 1.4rem) / 1.3 var(--display);
+  font: 600 clamp(1.15rem, 2.4vw, 1.4rem) / 1.3 var(--body);
   overflow-wrap: anywhere;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 2px;
@@ -241,7 +244,7 @@ footer {
 
 @media (min-width: 720px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr) min(32%, 320px);
+    grid-template-columns: minmax(0, 1fr) 240px;
     gap: 44px;
     padding-top: clamp(48px, 9vw, 112px);
 
@@ -267,7 +270,12 @@ footer {
   }
 
   h1 {
-    font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+    font-size: 3.2rem;
+
+    span {
+      margin-top: 10px;
+      font-size: 1.5rem;
+    }
   }
 
   .badges {
