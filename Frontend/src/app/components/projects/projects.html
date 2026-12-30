@@ -1,38 +1,25 @@
 <section class="section wrap" id="projetos" aria-labelledby="projects-title">
   <h2 id="projects-title">Projetos</h2>
 
-  <div class="main">
-    @for (project of mainProjects; track project.name) {
-      <article>
-        <app-carousel [prints]="project.prints" [label]="project.name" />
-        <div class="text">
-          <h3>{{ project.name }}</h3>
-          <p>{{ project.summary }}</p>
-          <p class="role">{{ project.role }}</p>
-          <p class="technologies">{{ project.technologies }}</p>
-        </div>
-      </article>
-    }
-  </div>
-  <p class="note">Dados de clientes e de pessoas foram ocultados nas imagens.</p>
-
-  <div class="others">
-    @for (project of otherProjects; track project.name) {
-      <article>
+  @for (project of projects; track project.name) {
+    <article>
+      <app-carousel [prints]="project.prints" [label]="project.name" />
+      <div class="text">
         <h3>{{ project.name }}</h3>
-        <div>
-          <p>{{ project.summary }}</p>
-          <p class="role">{{ project.role }}</p>
-        </div>
-        <div>
-          <p class="technologies">{{ project.technologies }}</p>
-          @if (project.liveUrl) {
-            <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">
-              Abrir o site <app-icon name="arrow-up-right" />
-            </a>
+        <p>{{ project.summary }}</p>
+        <p class="role">{{ project.role }}</p>
+        <ul [attr.aria-label]="'Linguagens e ferramentas de ' + project.name">
+          @for (language of project.languages; track language) {
+            <li>{{ language }}</li>
           }
-        </div>
-      </article>
-    }
-  </div>
+        </ul>
+        @if (project.liveUrl) {
+          <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer">
+            Abrir o site <app-icon name="arrow-up-right" />
+          </a>
+        }
+      </div>
+    </article>
+  }
+  <p class="note">Dados de clientes e de pessoas foram ocultados nas imagens.</p>
 </section>

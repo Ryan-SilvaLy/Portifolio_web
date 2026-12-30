@@ -1,20 +1,17 @@
-export interface Project {
-  name: string;
-  summary: string;
-  /** Como o trabalho foi dividido e o que coube a mim. */
-  role: string;
-  technologies: string;
-  liveUrl?: string;
-}
-
 export interface Print {
   /** Arquivo em public/img/projetos, em 1600x757. */
   src: string;
   caption: string;
 }
 
-export interface MainProject extends Project {
+export interface Project {
+  name: string;
+  summary: string;
+  /** Como o trabalho foi dividido e o que coube a mim. */
+  role: string;
+  languages: string[];
   prints: Print[];
+  liveUrl?: string;
 }
 
 export interface Technology {
@@ -25,6 +22,8 @@ export interface Technology {
 
 export interface Course {
   name: string;
+  /** Arquivo em public/img/badges. */
+  badge: string;
   /** Página pública do badge no Credly. */
   url: string;
 }
@@ -38,12 +37,12 @@ export const contact = {
   instagram: 'https://www.instagram.com/r.silvaa_ly/',
 } as const;
 
-export const mainProjects: MainProject[] = [
+export const projects: Project[] = [
   {
     name: 'ALOrganiza',
     summary: 'Monta rotas de entrega e acompanha cada ordem de serviço até a confirmação.',
     role: 'Em equipe. Desenvolvi a importação de ordens, a montagem de rotas e a API do futuro aplicativo do motorista.',
-    technologies: 'React, FastAPI e PostgreSQL',
+    languages: ['TypeScript', 'Python', 'React', 'FastAPI', 'PostgreSQL'],
     prints: [
       { src: 'img/projetos/alorganiza/rotas.webp', caption: 'Montagem de rotas' },
       { src: 'img/projetos/alorganiza/servicos.webp', caption: 'Serviços' },
@@ -55,7 +54,7 @@ export const mainProjects: MainProject[] = [
     name: 'ALO Controle',
     summary: 'Organiza o estoque de um almoxarifado, das compras à entrega de materiais.',
     role: 'Iniciado em dupla. Desenvolvi a sugestão de reposição, o controle por lote e a saída por código de barras.',
-    technologies: 'Angular, Django REST e PostgreSQL',
+    languages: ['TypeScript', 'Python', 'Angular', 'Django REST', 'PostgreSQL'],
     prints: [
       { src: 'img/projetos/alo-controle/estoque.webp', caption: 'Estoque' },
       { src: 'img/projetos/alo-controle/movimentacoes.webp', caption: 'Movimentações' },
@@ -67,27 +66,24 @@ export const mainProjects: MainProject[] = [
     name: 'Gestão de entregas e recibos',
     summary: 'Reúne clientes, rotas, contas a pagar e recibos em PDF.',
     role: 'Em dupla. Desenvolvi a exclusão de serviços em lote.',
-    technologies: 'Angular e Laravel',
+    languages: ['TypeScript', 'PHP', 'Angular', 'Laravel'],
     prints: [
       { src: 'img/projetos/entregas-recibos/clientes.webp', caption: 'Clientes' },
       { src: 'img/projetos/entregas-recibos/recibo.webp', caption: 'Geração de recibo' },
       { src: 'img/projetos/entregas-recibos/perfil.webp', caption: 'Perfil do usuário' },
     ],
   },
-];
-
-export const otherProjects: Project[] = [
-  {
-    name: 'Painéis de almoxarifado',
-    summary: 'Consumo e gasto por setor, lidos direto da planilha.',
-    role: 'Projeto próprio.',
-    technologies: 'JavaScript e Chart.js',
-  },
   {
     name: 'Site para transportadora',
-    summary: 'Modelo com pedido de orçamento e mapa da área atendida.',
+    summary: 'Modelo de site com pedido de orçamento e mapa da área atendida.',
     role: 'Projeto próprio.',
-    technologies: 'JavaScript e Leaflet',
+    languages: ['JavaScript', 'HTML', 'CSS', 'Leaflet'],
+    prints: [
+      { src: 'img/projetos/transportadora/inicio.webp', caption: 'Página inicial' },
+      { src: 'img/projetos/transportadora/orcamento.webp', caption: 'Pedido de orçamento' },
+      { src: 'img/projetos/transportadora/servicos.webp', caption: 'Serviços' },
+      { src: 'img/projetos/transportadora/mapa.webp', caption: 'Mapa de cobertura' },
+    ],
     liveUrl: 'https://transporte-view.vercel.app',
   },
 ];
@@ -96,34 +92,40 @@ export const otherProjects: Project[] = [
 export const awsCourses: Course[] = [
   {
     name: 'Cloud Foundations',
+    badge: 'img/badges/cloud-foundations.webp',
     url: 'https://www.credly.com/badges/98880d17-ce9f-4268-a856-5bf08e6ffffb',
   },
   {
     name: 'Cloud Architecting',
+    badge: 'img/badges/cloud-architecting.webp',
     url: 'https://www.credly.com/badges/b91d704b-ec79-4119-b2f1-1125b698c6b8',
   },
   {
     name: 'Cloud Developing',
+    badge: 'img/badges/cloud-developing.webp',
     url: 'https://www.credly.com/badges/0df60273-ed77-4e99-9c6d-5523e11920ad',
   },
   {
     name: 'Cloud Security Foundations',
+    badge: 'img/badges/cloud-security-foundations.webp',
     url: 'https://www.credly.com/badges/bb53600e-ff1f-4778-801c-e7d065df9649',
   },
   {
     name: 'Generative AI Foundations',
+    badge: 'img/badges/generative-ai-foundations.webp',
     url: 'https://www.credly.com/badges/fed9d636-7680-4d2a-8807-c00d1b468581',
   },
 ];
 
 export const technologies: Technology[] = [
+  { name: 'TypeScript', logo: 'typescript' },
+  { name: 'JavaScript', logo: 'javascript' },
+  { name: 'Python', logo: 'python' },
   { name: 'Angular', logo: 'angular' },
   { name: 'React', logo: 'react' },
-  { name: 'TypeScript', logo: 'typescript' },
-  { name: 'Tailwind CSS', logo: 'tailwindcss' },
-  { name: 'Python', logo: 'python' },
   { name: 'Django REST', logo: 'djangorest' },
   { name: 'FastAPI', logo: 'fastapi' },
+  { name: 'Tailwind CSS', logo: 'tailwindcss' },
   { name: 'PostgreSQL', logo: 'postgresql' },
   { name: 'Git', logo: 'git' },
   { name: 'Claude (IA)' },

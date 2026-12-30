@@ -1,12 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import {
-  awsCourses,
-  contact,
-  mainProjects,
-  otherProjects,
-  technologies,
-} from '../../data/portfolio';
+import { awsCourses, contact, projects, technologies } from '../../data/portfolio';
 import { Profile } from './profile';
 
 describe('Profile', () => {
@@ -20,42 +14,44 @@ describe('Profile', () => {
     page = fixture.nativeElement as HTMLElement;
   });
 
-  it('should show every project with its summary and role', () => {
+  it('should show every project with its prints, explanation and languages', () => {
     const articles = Array.from(page.querySelectorAll('article'));
-    const all = [...mainProjects, ...otherProjects];
 
-    expect(articles.length).toBe(all.length);
-    all.forEach((project, index) => {
-      expect(articles[index].querySelector('h3')?.textContent).toContain(project.name);
-      expect(articles[index].textContent).toContain(project.summary);
-      expect(articles[index].textContent).toContain(project.role);
-    });
-  });
+    expect(articles.length).toBe(projects.length);
+    projects.forEach((project, index) => {
+      const article = articles[index];
+      const images = Array.from(article.querySelectorAll('app-carousel img'));
+      const languages = Array.from(article.querySelectorAll('.text li'));
 
-  it('should show the prints of each main project', () => {
-    const articles = Array.from(page.querySelectorAll('.main article'));
-
-    mainProjects.forEach(({ prints }, index) => {
-      const images = Array.from(articles[index].querySelectorAll('app-carousel img'));
-
+      expect(article.querySelector('h3')?.textContent).toBe(project.name);
+      expect(article.textContent).toContain(project.summary);
+      expect(article.textContent).toContain(project.role);
+      expect(languages.map((item) => item.textContent)).toEqual(project.languages);
       expect(images.length).toBeGreaterThan(0);
-      expect(images.map((image) => image.getAttribute('src'))).toEqual(prints.map((p) => p.src));
+      expect(images.map((image) => image.getAttribute('src'))).toEqual(
+        project.prints.map((print) => print.src),
+      );
     });
   });
 
-  it('should list every technology', () => {
-    const names = Array.from(page.querySelectorAll('.technologies li')).map((item) =>
+  it('should list every technology in the footer', () => {
+    const names = Array.from(page.querySelectorAll('footer .technologies li')).map((item) =>
       item.textContent?.trim(),
     );
 
     expect(names).toEqual(technologies.map((technology) => technology.name));
   });
 
-  it('should link each AWS Academy course to its public badge', () => {
-    const links = Array.from(page.querySelectorAll('.courses a'));
+  it('should link each AWS Academy badge to its public page', () => {
+    const links = Array.from(page.querySelectorAll('.badges a'));
 
-    expect(links.map((link) => link.textContent?.trim())).toEqual(awsCourses.map((c) => c.name));
     expect(links.map((link) => link.getAttribute('href'))).toEqual(awsCourses.map((c) => c.url));
+    expect(links.map((link) => link.querySelector('img')?.getAttribute('src'))).toEqual(
+      awsCourses.map((c) => c.badge),
+    );
+    expect(links.map((link) => link.querySelector('img')?.getAttribute('alt'))).toEqual(
+      awsCourses.map((c) => c.name),
+    );
     expect(links.every((link) => link.getAttribute('rel')?.includes('noopener'))).toBe(true);
   });
 

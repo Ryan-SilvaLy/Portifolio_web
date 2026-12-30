@@ -34,31 +34,17 @@
   <app-projects />
 
   <section class="section wrap" id="sobre" aria-labelledby="about-title">
-    <h2 id="about-title">Sobre</h2>
+    <h2 id="about-title">Sobre mim</h2>
     <p class="lead">
       Nasci no Maranhão e moro no Rio de Janeiro, onde curso Análise e Desenvolvimento de Sistemas.
       Sou desenvolvedor júnior e procuro entender cada processo antes de transformá-lo em software.
     </p>
-    <ul class="technologies" aria-label="Tecnologias">
-      @for (technology of technologies; track technology.name) {
-        <li>
-          <span>
-            @if (technology.logo) {
-              <img [src]="'tech/' + technology.logo + '.svg'" alt="" width="20" height="20" />
-            } @else {
-              <app-icon name="stars" />
-            }
-          </span>
-          {{ technology.name }}
-        </li>
-      }
-    </ul>
     <h3 id="courses-title">Cursos da AWS Academy</h3>
-    <ul class="courses" aria-labelledby="courses-title">
+    <ul class="badges" aria-labelledby="courses-title">
       @for (course of awsCourses; track course.url) {
         <li>
           <a [href]="course.url" target="_blank" rel="noopener noreferrer">
-            {{ course.name }} <app-icon name="arrow-up-right" />
+            <img [src]="course.badge" [alt]="course.name" width="320" height="339" loading="lazy" />
           </a>
         </li>
       }
@@ -72,33 +58,53 @@
       Certificações no LinkedIn <app-icon name="arrow-up-right" />
     </a>
   </section>
-
-  <section class="section wrap" id="contato" aria-labelledby="contact-title">
-    <h2 id="contact-title">Contato</h2>
-    <a class="email" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
-    <ul class="social">
-      <li>
-        <a [href]="contact.whatsapp" target="_blank" rel="noopener noreferrer">
-          <app-icon name="whatsapp" /> WhatsApp
-        </a>
-      </li>
-      <li>
-        <a [href]="contact.linkedin" target="_blank" rel="noopener noreferrer">
-          <app-icon name="linkedin" /> LinkedIn
-        </a>
-      </li>
-      <li>
-        <a [href]="contact.github" target="_blank" rel="noopener noreferrer">
-          <app-icon name="github" /> GitHub
-        </a>
-      </li>
-      <li>
-        <a [href]="contact.instagram" target="_blank" rel="noopener noreferrer">
-          <app-icon name="instagram" /> Instagram
-        </a>
-      </li>
-    </ul>
-  </section>
 </main>
 
-<footer class="wrap">© {{ currentYear }} Ryan Silva</footer>
+<footer>
+  <div class="wrap">
+    <section aria-labelledby="languages-title">
+      <h2 id="languages-title">Linguagens e ferramentas</h2>
+      <ul class="technologies" aria-labelledby="languages-title">
+        @for (technology of technologies; track technology.name) {
+          <li>
+            <span>
+              @if (technology.logo) {
+                <img [src]="'tech/' + technology.logo + '.svg'" alt="" width="20" height="20" />
+              } @else {
+                <app-icon name="stars" />
+              }
+            </span>
+            {{ technology.name }}
+          </li>
+        }
+      </ul>
+    </section>
+    <section id="contato" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contato</h2>
+      <a class="email" [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+      <ul class="social">
+        <li>
+          <a [href]="contact.whatsapp" target="_blank" rel="noopener noreferrer">
+            <app-icon name="whatsapp" /> WhatsApp
+          </a>
+        </li>
+        <li>
+          <a [href]="contact.linkedin" target="_blank" rel="noopener noreferrer">
+            <app-icon name="linkedin" /> LinkedIn
+          </a>
+        </li>
+        <li>
+          <a [href]="contact.github" target="_blank" rel="noopener noreferrer">
+            <app-icon name="github" /> GitHub
+          </a>
+        </li>
+        <li>
+          <a [href]="contact.instagram" target="_blank" rel="noopener noreferrer">
+            <app-icon name="instagram" /> Instagram
+          </a>
+        </li>
+      </ul>
+    </section>
+    <p>© {{ currentYear }} Ryan Silva</p>
+  </div>
+</footer>
